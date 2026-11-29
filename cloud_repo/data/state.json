@@ -181,13 +181,19 @@
       "risk": 6.41,
       "trend": "up",
       "events": [
-        "signal"
+        "signal",
+        "expired"
       ],
       "log": [
         [
           "signal",
           "2026-11-27 19:50",
           3647.37
+        ],
+        [
+          "expired",
+          "2026-11-29 22:55",
+          3654.47362
         ]
       ],
       "tp1": 3653.78,
@@ -212,6 +218,11 @@
     "sell|2026-11-26 15:50": "against trend",
     "sell|2026-11-27 12:45": "against trend",
     "sell|2026-11-27 12:50": "invalidated",
-    "sell|2026-11-27 13:10": "against trend"
+    "sell|2026-11-27 13:10": "against trend",
+    "buy|2026-11-29 14:15": "missed",
+    "sell|2026-11-29 19:20": "stale",
+    "sell|2026-11-29 19:30": "missed",
+    "buy|2026-11-29 20:40": "missed",
+    "buy|2026-11-29 20:50": "missed"
   }
 }
