@@ -342,6 +342,7 @@
     "buy|2026-12-01 14:55": "missed",
     "buy|2026-12-01 17:00": "invalidated",
     "buy|2026-12-01 18:45": "against trend",
-    "buy|2026-12-01 19:00": "missed"
+    "buy|2026-12-01 19:00": "missed",
+    "buy|2026-12-01 19:25": "against trend"
   }
 }
