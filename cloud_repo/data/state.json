@@ -264,13 +264,19 @@
       "risk": 5.0,
       "trend": "down",
       "events": [
-        "signal"
+        "signal",
+        "invalid"
       ],
       "log": [
         [
           "signal",
           "2026-12-01 14:05",
           3645.6
+        ],
+        [
+          "invalid",
+          "2026-12-01 14:55",
+          3650.6
         ]
       ],
       "tp1": 3640.6,
