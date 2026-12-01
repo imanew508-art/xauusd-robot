@@ -275,6 +275,7 @@
     "buy|2026-11-29 20:50": "missed",
     "buy|2026-11-29 23:00": "stop size",
     "buy|2026-12-01 02:35": "against trend",
-    "sell|2026-12-01 13:20": "against trend"
+    "sell|2026-12-01 13:20": "against trend",
+    "sell|2026-12-01 13:40": "against trend"
   }
 }
