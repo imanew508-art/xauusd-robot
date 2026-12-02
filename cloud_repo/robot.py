@@ -38,6 +38,8 @@ DEFAULTS = {
     "min_stop": 1.5,
     "max_stop": 25.0,
     "max_signal_age_bars": 12,
+    "info_enabled": True,               # short message when a valid setup is rejected (not a trade)
+    "info_max_per_day": 6,
     "bars_to_fetch": 1500,
     "poll_delay_seconds": 10,
 }
@@ -99,6 +101,8 @@ def run_cycle(cfg, eng, notifier, data_dir):
     events = eng.process(bars)
     for ev in events:
         notifier.send(notify.message(ev))
+        if ev["event"] == "info":
+            continue
         log_event(data_dir, ev)
         supabase_sync.push(cfg, ev["sig"])
     return bars, events
@@ -168,6 +172,8 @@ def cmd_replay(cfg, spec, quiet):
     for i in range(len(bars)):
         window = bars[max(0, i + 1 - cfg["bars_to_fetch"]):i + 1]
         for ev in eng.process(window):
+            if ev["event"] == "info":
+                continue
             if out:
                 print(f"[{ev['time']} UTC]")
                 out.send(notify.message(ev))

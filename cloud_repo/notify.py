@@ -10,8 +10,21 @@ def _p(x):
     return f"{x:.2f}"
 
 
+REASONS = {
+    "against trend": "kaydkhol DD trend dyal nhar (EMA {trend}).",
+    "stop size": "SL machi f l-hudud ({risk}$).",
+}
+
+
 def message(ev):
     s, name, px, t = ev["sig"], ev["event"], ev["price"], ev["time"]
+    if name == "info":
+        icon = "🟢" if s["side"] == "buy" else "🔴"
+        why = REASONS.get(s["reason"], s["reason"]).format(trend=s.get("trend") or "", risk=_p(s["risk"]))
+        return (f"👀 Chft setup {icon} {s['side'].upper()} XAUUSD | {s['level']} (MSS {s['mss_time'][11:]} UTC) — rfdtou.\n"
+                f"Sbab: {why}\n"
+                f"Kan Entry {_p(s['entry'])} | SL {_p(s['stop'])}\n"
+                f"Ma tdkhelch, hada ghir ma3louma — ma3ndou hta order.")
     side = s["side"].upper()
     icon = "🟢" if s["side"] == "buy" else "🔴"
     head = f"{icon} {side} XAUUSD"

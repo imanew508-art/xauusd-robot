@@ -237,7 +237,23 @@ class Engine:
         self.path.write_text(json.dumps(self.state, indent=2), encoding="utf-8")
 
     def _skip(self, sid, why):
+        new = sid not in self.state["skipped"]
         self.state["skipped"].setdefault(sid, why)
+        return new
+
+    def _info(self, out, s, sid, why, last_t, trend=None):
+        """Tell the trader about a valid-looking setup that was rejected (never a trade)."""
+        cfg, day = self.cfg, str(last_t.date())
+        if not cfg.get("info_enabled", True) or not self._skip_new:
+            return
+        counts = self.state.setdefault("info_count", {})
+        if counts.get(day, 0) >= cfg.get("info_max_per_day", 6):
+            return
+        counts[day] = counts.get(day, 0) + 1
+        sig = {"side": s["side"], "level": s["level"], "also_swept": s["also_swept"], "mss_time": s["mss_time"],
+               "entry": s["entry"], "stop": s["stop"], "risk": round(abs(s["entry"] - s["stop"]), 2),
+               "reason": why, "trend": trend, "id": sid}
+        out.append({"event": "info", "sig": sig, "time": fmt(last_t), "price": s["entry"]})
 
     def process(self, bars):
         """Feed closed bars (ascending). Returns a list of {event, sig, time, price} to notify."""
@@ -267,7 +283,8 @@ class Engine:
                 self._skip(sid, "stale")
                 continue
             if not (cfg["min_stop"] <= risk <= cfg["max_stop"]):
-                self._skip(sid, "stop size")
+                self._skip_new = self._skip(sid, "stop size")
+                self._info(out, s, sid, "stop size", last_t)
                 continue
             trend = None
             if cfg["bias"] == "ema":
@@ -275,7 +292,8 @@ class Engine:
                 if e:
                     trend = "up" if e[1] > e[0] else "down"
                     if (s["side"] == "buy") != (trend == "up"):
-                        self._skip(sid, "against trend")
+                        self._skip_new = self._skip(sid, "against trend")
+                        self._info(out, s, sid, "against trend", last_t, trend)
                         continue
             d = 1 if s["side"] == "buy" else -1
             sig = dict(s, id=sid, date=str(D), risk=round(risk, 2), trend=trend, events=["signal"],
