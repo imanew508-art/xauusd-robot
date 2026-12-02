@@ -11,8 +11,8 @@ def _p(x):
 
 
 REASONS = {
-    "against trend": "kaydkhol DD trend dyal nhar (EMA {trend}).",
-    "stop size": "SL machi f l-hudud ({risk}$).",
+    "against trend": "ضد اتجاه النهار (EMA {trend})",
+    "stop size": "حجم الـ SL ماشي مناسب ({risk}$)",
 }
 
 
@@ -20,11 +20,12 @@ def message(ev):
     s, name, px, t = ev["sig"], ev["event"], ev["price"], ev["time"]
     if name == "info":
         icon = "🟢" if s["side"] == "buy" else "🔴"
-        why = REASONS.get(s["reason"], s["reason"]).format(trend=s.get("trend") or "", risk=_p(s["risk"]))
-        return (f"👀 Chft setup {icon} {s['side'].upper()} XAUUSD | {s['level']} (MSS {s['mss_time'][11:]} UTC) — rfdtou.\n"
-                f"Sbab: {why}\n"
-                f"Kan Entry {_p(s['entry'])} | SL {_p(s['stop'])}\n"
-                f"Ma tdkhelch, hada ghir ma3louma — ma3ndou hta order.")
+        trend = {"up": "طالع", "down": "نازل"}.get(s.get("trend"), "")
+        why = REASONS.get(s["reason"], s["reason"]).format(trend=trend, risk=_p(s["risk"]))
+        return (f"👀 شفت فرصة {icon} {s['side'].upper()} على الذهب، ولكن ما صيفطتهاش ليك.\n"
+                f"السبب: {why}\n"
+                f"الدخول كان غادي يكون: {_p(s['entry'])}\n\n"
+                f"هادا غير خبر. ما تدخلش.")
     side = s["side"].upper()
     icon = "🟢" if s["side"] == "buy" else "🔴"
     head = f"{icon} {side} XAUUSD"
