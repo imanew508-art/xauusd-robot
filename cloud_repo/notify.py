@@ -22,6 +22,16 @@ def message(ev):
         icon = "🟢" if s["side"] == "buy" else "🔴"
         trend = {"up": "طالع", "down": "نازل"}.get(s.get("trend"), "")
         why = REASONS.get(s["reason"], s["reason"]).format(trend=trend, risk=_p(s["risk"]))
+        if s["reason"] == "against trend":
+            return (f"⚠️ فرصة {icon} {s['side'].upper()} على الذهب — ضد اتجاه النهار (خطر)\n"
+                    f"EMA {trend}، والفرصة عكسو. ماشي من الاستراتيجية الرئيسية.\n\n"
+                    f"Entry (Limit): {_p(s['entry'])}\n"
+                    f"SL: {_p(s['stop'])}  ({_p(s['risk'])}$)\n"
+                    f"TP1: {_p(s['tp1'])}  (1R)\n"
+                    f"TP2: {_p(s['tp2'])}  (2R)\n"
+                    f"TP3: {_p(s['tp3'])}  (3R)\n\n"
+                    f"الـ Limit كتفعل غير إلا رجع السعر للـ Entry قبل ما يلمس SL.\n"
+                    f"ما كيتسجل ف النتائج. {DISCLAIMER}")
         return (f"👀 شفت فرصة {icon} {s['side'].upper()} على الذهب، ولكن ما صيفطتهاش ليك.\n"
                 f"السبب: {why}\n"
                 f"الدخول كان غادي يكون: {_p(s['entry'])}\n\n"

@@ -250,9 +250,12 @@ class Engine:
         if counts.get(day, 0) >= cfg.get("info_max_per_day", 6):
             return
         counts[day] = counts.get(day, 0) + 1
+        risk = round(abs(s["entry"] - s["stop"]), 2)
+        d = 1 if s["side"] == "buy" else -1
         sig = {"side": s["side"], "level": s["level"], "also_swept": s["also_swept"], "mss_time": s["mss_time"],
-               "entry": s["entry"], "stop": s["stop"], "risk": round(abs(s["entry"] - s["stop"]), 2),
-               "reason": why, "trend": trend, "id": sid}
+               "entry": s["entry"], "stop": s["stop"], "risk": risk, "reason": why, "trend": trend, "id": sid,
+               "tp1": round(s["entry"] + d * risk, 2), "tp2": round(s["entry"] + d * 2 * risk, 2),
+               "tp3": round(s["entry"] + d * 3 * risk, 2)}
         out.append({"event": "info", "sig": sig, "time": fmt(last_t), "price": s["entry"]})
 
     def process(self, bars):
