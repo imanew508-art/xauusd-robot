@@ -356,10 +356,11 @@
     "sell|2026-12-03 16:50": "against trend",
     "sell|2026-12-03 20:50": "against trend",
     "buy|2026-12-04 08:20": "against trend",
-    "buy|2026-12-04 08:30": "against trend"
+    "buy|2026-12-04 08:30": "against trend",
+    "buy|2026-12-04 10:20": "against trend"
   },
   "info_count": {
     "2026-12-03": 4,
-    "2026-12-04": 2
+    "2026-12-04": 3
   }
 }
