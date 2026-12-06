@@ -362,7 +362,8 @@
     "buy|2026-12-04 11:05": "against trend",
     "buy|2026-12-04 13:30": "stop size",
     "sell|2026-12-06 21:20": "stale",
-    "sell|2026-12-06 21:25": "missed"
+    "sell|2026-12-06 21:25": "missed",
+    "sell|2026-12-06 23:00": "invalidated"
   },
   "info_count": {
     "2026-12-03": 4,
