@@ -584,7 +584,8 @@
     "buy|2026-12-09 03:00": "against trend",
     "buy|2026-12-09 07:10": "against trend",
     "sell|2026-12-09 10:30": "against trend",
-    "sell|2026-12-09 15:45": "missed"
+    "sell|2026-12-09 15:45": "missed",
+    "sell|2026-12-09 16:15": "missed"
   },
   "info_count": {
     "2026-12-03": 4,
