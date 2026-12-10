@@ -585,13 +585,19 @@
       "risk": 4.9,
       "trend": "down",
       "events": [
-        "signal"
+        "signal",
+        "invalid"
       ],
       "log": [
         [
           "signal",
           "2026-12-10 13:40",
           3796.2
+        ],
+        [
+          "invalid",
+          "2026-12-10 14:05",
+          3791.3
         ]
       ],
       "tp1": 3791.3,
