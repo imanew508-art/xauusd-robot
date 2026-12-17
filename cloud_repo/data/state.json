@@ -981,7 +981,8 @@
     "sell|2026-12-17 10:30": "against trend",
     "sell|2026-12-17 13:40": "against trend",
     "sell|2026-12-17 13:45": "against trend",
-    "sell|2026-12-17 13:50": "against trend"
+    "sell|2026-12-17 13:50": "against trend",
+    "buy|2026-12-17 15:15": "missed"
   },
   "info_count": {
     "2026-12-03": 4,
