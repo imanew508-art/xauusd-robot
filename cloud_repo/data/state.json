@@ -1040,7 +1040,8 @@
     "sell|2026-12-17 22:00": "missed",
     "sell|2026-12-17 22:05": "invalidated",
     "buy|2026-12-18 08:05": "missed",
-    "buy|2026-12-18 12:10": "against trend"
+    "buy|2026-12-18 12:10": "against trend",
+    "buy|2026-12-18 12:15": "missed"
   },
   "info_count": {
     "2026-12-03": 4,
