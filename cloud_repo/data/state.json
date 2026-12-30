@@ -1504,7 +1504,8 @@
     "buy|2026-12-30 01:45": "against trend",
     "buy|2026-12-30 13:50": "against trend",
     "buy|2026-12-30 14:00": "against trend",
-    "buy|2026-12-30 19:10": "against trend"
+    "buy|2026-12-30 19:10": "against trend",
+    "buy|2026-12-30 19:15": "invalidated"
   },
   "info_count": {
     "2026-12-03": 4,
